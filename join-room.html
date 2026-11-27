@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar na Partida</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/background.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/room.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="background">
+    <div class="bg-light bg-light-1"></div>
+    <div class="bg-light bg-light-2"></div>
+</div>
+
+<main class="room">
+
+    <div class="room-container">
+
+        <div class="room-header">
+
+            <div>
+                <h1 class="room-title">Entrar na Partida</h1>
+                <p class="muted">Digite o código da sala</p>
+            </div>
+
+            <button
+                class="lobby-button"
+                onclick="location.href='../index.html'">
+                VOLTAR
+            </button>
+
+        </div>
+
+        <section class="settings-section">
+
+            <h2>Dados do jogador</h2>
+
+            <div class="setting-row">
+
+                <div class="setting-label">
+                    <strong>Nome</strong>
+                    <span>Seu nome durante a partida</span>
+                </div>
+
+                <div class="setting-control">
+                    <input
+                        id="playerName"
+                        type="text"
+                        maxlength="20"
+                        placeholder="Seu nome">
+                </div>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-label">
+                    <strong>Código da sala</strong>
+                    <span>Exemplo: ABC123</span>
+                </div>
+
+                <div class="setting-control">
+                    <input
+                        id="roomCode"
+                        type="text"
+                        maxlength="8"
+                        placeholder="CÓDIGO"
+                        style="text-transform:uppercase;">
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="room-actions">
+
+            <button
+                onclick="joinRoom()"
+                style="background:var(--color-primary);color:#07111f;">
+                ENTRAR NA SALA
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+function joinRoom() {
+
+    const name = document.getElementById("playerName").value.trim();
+    const code = document.getElementById("roomCode").value.trim().toUpperCase();
+
+    if (!name) {
+        alert("Digite seu nome.");
+        return;
+    }
+
+    if (!code) {
+        alert("Digite o código da sala.");
+        return;
+    }
+
+    localStorage.setItem("playerName", name);
+    localStorage.setItem("roomCode", code);
+
+    location.href = "lobby.html";
+}
+</script>
+
+</body>
+</html>
